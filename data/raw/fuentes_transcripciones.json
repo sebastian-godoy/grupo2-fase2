@@ -1,0 +1,29 @@
+[
+  {
+    "archivo": "data/raw/censo2018_alfabetismo_edad_nacional.csv",
+    "sha256": "84442c254641bce10ba586c715be07a61c1247e87f8f259971e0abdf4d5e86d8",
+    "tipo": "Transcripcion de publicacion oficial; ver FUENTES.md"
+  },
+  {
+    "archivo": "data/raw/censo2018_asistencia_edad_nacional.csv",
+    "sha256": "c9faa27208b39c1544a3c869d3101aeb1551550eb3214ed0fc4b4939c4178aa1",
+    "tipo": "Transcripcion de publicacion oficial; ver FUENTES.md"
+  },
+  {
+    "archivo": "data/raw/encovi2023_pobreza_departamental.csv",
+    "sha256": "9976e06b4d528b8531096fba0516c7d3bd900e933aa983094d0b57d55a31013e",
+    "tipo": "Transcripcion de publicacion oficial; ver FUENTES.md"
+  },
+  {
+    "documento": "censo_principales.pdf",
+    "url": "https://censo2018.ine.gob.gt/archivos/Principales_resultados_Censo2018.pdf",
+    "sha256_documento_consultado": "0d6d245413b56a767e046a89bc37c7f82a0ba4ab2ed601b56eeb8965efd106f5",
+    "bytes": 56413145
+  },
+  {
+    "documento": "encovi_resultados.pdf",
+    "url": "https://www.ine.gob.gt/sistema/uploads/2024/08/21/20240821100052iZwkJLBrcyCmachhwmugKt4pf6cK8kRg.pdf",
+    "sha256_documento_consultado": "df15ab3fe8b730728b589a2e0a59496bf15503d661caf6ca25a41d89b78493c2",
+    "bytes": 3275253
+  }
+]

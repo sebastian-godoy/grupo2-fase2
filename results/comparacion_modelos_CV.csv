@@ -1,0 +1,5 @@
+modelo,MAE_CV_pp,desv_CV_pp,parametros
+Media de entrenamiento,6.697216654841353,2.343643356554998,{}
+Regresión Ridge,4.112360763195028,1.2566644432313405,{'modelo__alpha': 100}
+Árbol de regresión,4.547011271556422,1.2163373457855369,"{'max_depth': 5, 'min_samples_leaf': 15}"
+Bosque aleatorio,4.07639651459528,1.2760000303534857,"{'max_depth': None, 'max_features': 0.7, 'min_samples_leaf': 3}"
