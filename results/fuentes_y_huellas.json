@@ -1,0 +1,65 @@
+[
+  {
+    "archivo": "data/raw/censo2018_A1.xlsx",
+    "titulo": "Cuadro A1 - Población total censada por sexo, grupos quinquenales de edad y área",
+    "url": "https://datos.ine.gob.gt/dataset/78019333-d80b-45e8-b694-fb3b8d65e19e/resource/4b9c7220-ca0c-41a9-a121-348f533b070e/download/cuadro-a1-poblacion-total-censada-por-sexo-grupos-quinquenales-de-edad-y-area.xlsx",
+    "sha256": "b4dfbc6a0373373e8f35827ef5a8d5ed07db5d035225a271061b1869769e96d9",
+    "bytes": 4072815,
+    "hoja": "A1_2",
+    "anio_observacion": 2018
+  },
+  {
+    "archivo": "data/raw/censo2018_A9.xlsx",
+    "titulo": "Cuadro A9 - Población censada de 4 años y más por nivel educativo",
+    "url": "https://datos.ine.gob.gt/dataset/78019333-d80b-45e8-b694-fb3b8d65e19e/resource/3fdc1191-aba1-4cd7-aa49-6874e6649153/download/cuadro-a9-poblacion-censada-de-4-anos-y-mas-por-nivel-educativo.xlsx",
+    "sha256": "d06a849a4e0c7820f9d71581bc6d1fa06acb8badc9e67a0f740522b8a0385f0c",
+    "bytes": 2493257,
+    "hoja": "A9_2",
+    "anio_observacion": 2018
+  },
+  {
+    "archivo": "data/raw/censo2018_A10.xlsx",
+    "titulo": "Cuadro A10 - Población censada de 4 a 29 años que no asiste a un establecimiento educativo por causa principal de inasistencia",
+    "url": "https://datos.ine.gob.gt/dataset/78019333-d80b-45e8-b694-fb3b8d65e19e/resource/111ed5c0-8309-4c1b-9e38-165a67cedf7f/download/cuadro-a10-poblacion-censada-de-4-a-29-anos-que-no-asiste-a-un-establecimiento-educativo-por-ca.xlsx",
+    "sha256": "12cf75c523367183626e33511e35319d6792f83081a4a4b13c5b2f44004d6dde",
+    "bytes": 2415249,
+    "hoja": "A10_2",
+    "anio_observacion": 2018
+  },
+  {
+    "archivo": "data/raw/censo2018_A11.xlsx",
+    "titulo": "Cuadro A11 - Población censada de 7 años o más por alfabetismo, asistencia escolar y lugar de estudio",
+    "url": "https://datos.ine.gob.gt/dataset/78019333-d80b-45e8-b694-fb3b8d65e19e/resource/320ff5da-f3dd-4e9c-a467-18bfcb5db63b/download/cuadro-a11-poblacion-censada-de-7-anos-o-mas-por-alfabetismo-asistencia-escolar-y-lugar-de-estu.xlsx",
+    "sha256": "de09e9a3e1305dcb64daf72e9e4955856294e710965c4efadfb449250674459f",
+    "bytes": 2626949,
+    "hoja": "A11_2",
+    "anio_observacion": 2018
+  },
+  {
+    "archivo": "data/raw/censo2018_A12.xlsx",
+    "titulo": "Cuadro A12 - Población censada de 7 años o más por uso de celular, computadora y/o internet",
+    "url": "https://datos.ine.gob.gt/dataset/78019333-d80b-45e8-b694-fb3b8d65e19e/resource/bf7a9212-365e-44ed-bffd-49b09fe5aa3b/download/cuadro-a12-poblacion-censada-de-7-anos-o-mas-por-uso-de-celular-computadora-y_o-internet.xlsx",
+    "sha256": "2f4ae0c3d1edda469aa957fa28464d4bc369e6044bfbd56f2c42e3afe0734f00",
+    "bytes": 2897688,
+    "hoja": "A12_2",
+    "anio_observacion": 2018
+  },
+  {
+    "archivo": "data/raw/censo2018_B4.xlsx",
+    "titulo": "Cuadro B4 - Hogares censados según tipo de alumbrado, fuente principal de energía para cocinar y disponibilidad de cuarto exclusivo",
+    "url": "https://datos.ine.gob.gt/dataset/78019333-d80b-45e8-b694-fb3b8d65e19e/resource/966367be-d7f6-43f1-9313-90a240782695/download/cuadro-b4-hogares-censados-segun-tipo-de-alumbrado-fuente-principal-de-energia-para-cocinar-y-d.xlsx",
+    "sha256": "03ef0572f9d946184df9b7f36ad265dd5866759eff1a784601b9fa0dc175ecac",
+    "bytes": 2776607,
+    "hoja": "B4_2",
+    "anio_observacion": 2018
+  },
+  {
+    "archivo": "data/raw/censo2018_B5.xlsx",
+    "titulo": "Cuadro B5 - Equipamiento del hogar",
+    "url": "https://datos.ine.gob.gt/dataset/78019333-d80b-45e8-b694-fb3b8d65e19e/resource/2e6e7982-a8a5-4df5-9eb8-8dfa41f9a3ef/download/cuadro-b5-equipamiento-del-hogar.xlsx",
+    "sha256": "9d2212e9382bea01bdbe5faa05986aaecaae1ade5b84f42263923482039bb456",
+    "bytes": 2802137,
+    "hoja": "B5_2",
+    "anio_observacion": 2018
+  }
+]

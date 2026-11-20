@@ -1,0 +1,145 @@
+{
+  "tablas": [
+    {
+      "tabla": "A1",
+      "filas_municipales": 340,
+      "duplicados_clave": 0,
+      "nulos": 0,
+      "guiones_convertidos_a_cero": 106
+    },
+    {
+      "tabla": "A9",
+      "filas_municipales": 340,
+      "duplicados_clave": 0,
+      "nulos": 0,
+      "guiones_convertidos_a_cero": 1
+    },
+    {
+      "tabla": "A10",
+      "filas_municipales": 340,
+      "duplicados_clave": 0,
+      "nulos": 0,
+      "guiones_convertidos_a_cero": 16
+    },
+    {
+      "tabla": "A11",
+      "filas_municipales": 340,
+      "duplicados_clave": 0,
+      "nulos": 0,
+      "guiones_convertidos_a_cero": 117
+    },
+    {
+      "tabla": "A12",
+      "filas_municipales": 340,
+      "duplicados_clave": 0,
+      "nulos": 0,
+      "guiones_convertidos_a_cero": 0
+    },
+    {
+      "tabla": "B4",
+      "filas_municipales": 340,
+      "duplicados_clave": 0,
+      "nulos": 0,
+      "guiones_convertidos_a_cero": 555
+    },
+    {
+      "tabla": "B5",
+      "filas_municipales": 340,
+      "duplicados_clave": 0,
+      "nulos": 0,
+      "guiones_convertidos_a_cero": 201
+    }
+  ],
+  "variaciones_mayusculas": [
+    {
+      "tabla": "A9",
+      "codigo_municipio": 807,
+      "campo": "municipio",
+      "nombre_A1": "Santa Lucía la Reforma",
+      "nombre_fuente": "Santa Lucía La Reforma"
+    },
+    {
+      "tabla": "A9",
+      "codigo_municipio": 2002,
+      "campo": "municipio",
+      "nombre_A1": "San José La Arada",
+      "nombre_fuente": "San José la Arada"
+    },
+    {
+      "tabla": "A10",
+      "codigo_municipio": 807,
+      "campo": "municipio",
+      "nombre_A1": "Santa Lucía la Reforma",
+      "nombre_fuente": "Santa Lucía La Reforma"
+    },
+    {
+      "tabla": "A10",
+      "codigo_municipio": 1005,
+      "campo": "municipio",
+      "nombre_A1": "San José el Ídolo",
+      "nombre_fuente": "San José El Ídolo"
+    },
+    {
+      "tabla": "A11",
+      "codigo_municipio": 714,
+      "campo": "municipio",
+      "nombre_A1": "Santa Cruz La Laguna",
+      "nombre_fuente": "Santa Cruz la Laguna"
+    },
+    {
+      "tabla": "A11",
+      "codigo_municipio": 1005,
+      "campo": "municipio",
+      "nombre_A1": "San José el Ídolo",
+      "nombre_fuente": "San José El Ídolo"
+    },
+    {
+      "tabla": "A12",
+      "codigo_municipio": 807,
+      "campo": "municipio",
+      "nombre_A1": "Santa Lucía la Reforma",
+      "nombre_fuente": "Santa Lucía La Reforma"
+    },
+    {
+      "tabla": "B4",
+      "codigo_municipio": 807,
+      "campo": "municipio",
+      "nombre_A1": "Santa Lucía la Reforma",
+      "nombre_fuente": "Santa Lucía La Reforma"
+    },
+    {
+      "tabla": "B4",
+      "codigo_municipio": 1005,
+      "campo": "municipio",
+      "nombre_A1": "San José el Ídolo",
+      "nombre_fuente": "San José El Ídolo"
+    },
+    {
+      "tabla": "B5",
+      "codigo_municipio": 1017,
+      "campo": "municipio",
+      "nombre_A1": "Santo Tomas La Unión",
+      "nombre_fuente": "Santo Tomas la Unión"
+    }
+  ],
+  "controles_incidencias": {
+    "sexo_total": 0,
+    "edades_total": 0,
+    "area_total": 0,
+    "sexo_7_mas": 0,
+    "asistencia_total": 0,
+    "causas_total": 0,
+    "niveles_total": 0,
+    "hogares_consistentes": 0,
+    "poblacion_7_consistente": 0,
+    "alumbrado_total": 0,
+    "alfabetos_en_rango_h": 0,
+    "alfabetos_en_rango_m": 0
+  },
+  "municipios_finales": 340,
+  "departamentos_finales": 22,
+  "filas_excluidas": 0,
+  "imputaciones": 0,
+  "fuera_de_rango_excluidos": 0,
+  "comprobacion_total_nacional_A11": "coincide"
+}
