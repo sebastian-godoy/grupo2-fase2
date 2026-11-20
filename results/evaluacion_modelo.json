@@ -1,0 +1,107 @@
+{
+  "seleccionado": "Bosque aleatorio",
+  "criterio_seleccion": "menor MAE medio en validación cruzada de 5 grupos departamentales del entrenamiento",
+  "variables": [
+    "rural_pct",
+    "edad_0_14_pct",
+    "edad_65_mas_pct",
+    "mujeres_pct",
+    "sin_red_electrica_pct",
+    "hogares_sin_internet_pct",
+    "cocina_lena_pct",
+    "personas_por_hogar"
+  ],
+  "variable_objetivo": "analfabetismo_7_mas_pct",
+  "semilla": 42,
+  "municipios_entrenamiento": 239,
+  "municipios_prueba": 101,
+  "departamentos_entrenamiento": [
+    "Baja Verapaz",
+    "Chimaltenango",
+    "Chiquimula",
+    "Escuintla",
+    "Huehuetenango",
+    "Izabal",
+    "Jalapa",
+    "Jutiapa",
+    "Petén",
+    "Retalhuleu",
+    "Sacatepéquez",
+    "San Marcos",
+    "Sololá",
+    "Suchitepéquez",
+    "Totonicapán",
+    "Zacapa"
+  ],
+  "departamentos_prueba": [
+    "Alta Verapaz",
+    "El Progreso",
+    "Guatemala",
+    "Quetzaltenango",
+    "Quiché",
+    "Santa Rosa"
+  ],
+  "parametros_ganador": {
+    "max_depth": null,
+    "max_features": 0.7,
+    "min_samples_leaf": 3
+  },
+  "validacion_cruzada": [
+    {
+      "modelo": "Media de entrenamiento",
+      "MAE_CV_pp": 6.697216654841353,
+      "desv_CV_pp": 2.343643356554998,
+      "parametros": {}
+    },
+    {
+      "modelo": "Regresión Ridge",
+      "MAE_CV_pp": 4.112360763195028,
+      "desv_CV_pp": 1.2566644432313405,
+      "parametros": {
+        "modelo__alpha": 100
+      }
+    },
+    {
+      "modelo": "Árbol de regresión",
+      "MAE_CV_pp": 4.547011271556422,
+      "desv_CV_pp": 1.2163373457855369,
+      "parametros": {
+        "max_depth": 5,
+        "min_samples_leaf": 15
+      }
+    },
+    {
+      "modelo": "Bosque aleatorio",
+      "MAE_CV_pp": 4.07639651459528,
+      "desv_CV_pp": 1.2760000303534857,
+      "parametros": {
+        "max_depth": null,
+        "max_features": 0.7,
+        "min_samples_leaf": 3
+      }
+    }
+  ],
+  "prueba_modelo": {
+    "MAE_pp": 4.1523931464246315,
+    "RMSE_pp": 5.7536029068652015,
+    "R2": 0.7410716138989747,
+    "MAE_ponderado_poblacion_pp": 3.183521176935086
+  },
+  "prueba_media": {
+    "MAE_pp": 9.795839947443783,
+    "RMSE_pp": 11.401435545351713,
+    "R2": -0.016761204630572957
+  },
+  "entrenamiento_modelo": {
+    "MAE_pp": 1.7709083489908861,
+    "RMSE_pp": 2.4887647170583618,
+    "R2": 0.910762115554762
+  },
+  "reduccion_MAE_frente_media_pct": 57.61064728800316,
+  "bootstrap_MAE_95_pp": [
+    2.895898065475533,
+    5.341952908107492
+  ],
+  "bootstrap_grupos": 6,
+  "nota_estimaciones_340": "Producto exploratorio con hiperparámetros ya seleccionados. No sustituye la evaluación final independiente."
+}
