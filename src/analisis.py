@@ -33,6 +33,7 @@ from sklearn.model_selection import GridSearchCV, GroupKFold, GroupShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeRegressor
+from sklearn.utils import Bunch
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw"
@@ -107,10 +108,13 @@ def read_table(code):
         for j in range(4, len(values)):
             # En estos cuadros el guion representa ausencia de casos.
             # Una celda vacía, en cambio, provoca un error y nunca se vuelve cero.
-            if isinstance(values[j], str) and values[j].strip() == "-":
+            # Una variable local permite comprobar el tipo antes de usar strip.
+            # El analizador no puede conservar esa garantía sobre values[j].
+            value = values[j]
+            if isinstance(value, str) and value.strip() == "-":
                 values[j] = 0
                 zero_symbols += 1
-            if values[j] is None:
+            if value is None:
                 raise ValueError(f"Celda vacía en {code}, municipio {values[2]}, {names[j]}")
         rows.append(values)
     wb.close()
@@ -196,7 +200,10 @@ def prepare():
     wb = openpyxl.load_workbook(RAW / "censo2018_A11.xlsx", read_only=True, data_only=True)
     national_row = next(r for r in wb["A11_1"].values if len(r) > 1 and r[1] == "Total nacional")
     for col, index in [("poblacion_7_mas", 2), ("alfabetos_hombres", 5), ("alfabetas_mujeres", 6), ("asiste_7_mas", 7), ("no_asiste_7_mas", 8)]:
-        assert int(nat[col]) == int(national_row[index]), (col, nat[col], national_row[index])
+        national_value = national_row[index]
+        if isinstance(national_value, bool) or not isinstance(national_value, (int, float)):
+            raise ValueError(f"Total nacional no numérico en A11: {col} = {national_value!r}")
+        assert int(nat[col]) == int(national_value), (col, nat[col], national_value)
     wb.close()
     data["codigo_municipio_ine"] = data.codigo_municipio.map(lambda x: f"{x:04d}")
     data.to_csv(PROCESSED / "municipios_2018.csv", index=False, encoding="utf-8-sig")
@@ -249,7 +256,10 @@ def modelling(data):
     rural_errors = pred_df.assign(grupo_ruralidad=np.where(pred_df.rural_pct >= 50, "Rural >= 50%", "Rural < 50%")).groupby("grupo_ruralidad").agg(municipios=(TARGET, "size"), MAE_pp=("error_absoluto_pp", "mean"), sesgo_pp=("error_pp", "mean"))
     rural_errors.to_csv(RESULTS / "errores_ruralidad_prueba.csv", encoding="utf-8-sig")
     importance = permutation_importance(model, x.iloc[test], y.iloc[test], scoring="neg_mean_absolute_error", n_repeats=20, random_state=SEED, n_jobs=1)
-    pd.DataFrame({"variable": FEATURES, "incremento_MAE_pp": importance.importances_mean, "desv_pp": importance.importances_std}).sort_values("incremento_MAE_pp", ascending=False).to_csv(RESULTS / "importancia_permutacion.csv", index=False)
+    # Una única métrica devuelve Bunch. Varias métricas devolverían un dict.
+    if not isinstance(importance, Bunch):
+        raise TypeError("Se esperaba una única métrica en permutation_importance.")
+    pd.DataFrame({"variable": FEATURES, "incremento_MAE_pp": importance["importances_mean"], "desv_pp": importance["importances_std"]}).sort_values("incremento_MAE_pp", ascending=False).to_csv(RESULTS / "importancia_permutacion.csv", index=False)
     # Bootstrap por departamento: intervalo descriptivo y sensible a solo 6 grupos.
     rng = np.random.default_rng(SEED)
     held_groups = pred_df.codigo_departamento.unique()
@@ -314,16 +324,20 @@ def exploration(data, dep):
         ("Sin red eléctrica y analfabetismo 2018", data, "sin_red_electrica_pct", TARGET),
         ("Sin nivel educativo e inasistencia 2018", data, "sin_nivel_4_mas_pct", "inasistencia_4_29_pct"),
     ]:
-        pe = pearsonr(frame[a], frame[b])
-        sp = spearmanr(frame[a], frame[b])
-        correlations.append({"relacion": name, "n": len(frame), "Pearson_r": pe.statistic, "p_Pearson_convencional": pe.pvalue, "Spearman_rho": sp.statistic, "p_Spearman_convencional": sp.pvalue})
+        # Ambos resultados pueden desempaquetarse como (estadístico, valor p).
+        # Así se evita depender del tipado de sus atributos dinámicos.
+        pearson_r, pearson_p = pearsonr(frame[a].to_numpy(dtype=float), frame[b].to_numpy(dtype=float))
+        spearman_rho, spearman_p = spearmanr(frame[a].to_numpy(dtype=float), frame[b].to_numpy(dtype=float))
+        correlations.append({"relacion": name, "n": len(frame), "Pearson_r": pearson_r, "p_Pearson_convencional": pearson_p, "Spearman_rho": spearman_rho, "p_Spearman_convencional": spearman_p})
     pd.DataFrame(correlations).to_csv(RESULTS / "correlaciones.csv", index=False, encoding="utf-8-sig")
     # Los p convencionales se conservan como diagnóstico, sin inferencia causal o espacial.
     profile_vars = [TARGET, "inasistencia_4_29_pct", "rural_pct", "sin_red_electrica_pct", "hogares_sin_internet_pct"]
     scaled = StandardScaler().fit_transform(data[profile_vars])
     models, silhouette = {}, []
     for k in range(2, 6):
-        model = KMeans(n_clusters=k, n_init=30, random_state=SEED).fit(scaled)
+        # n_init admite enteros; set_params evita que el analizador lo infiera
+        # solo como str a partir del valor predeterminado "auto".
+        model = KMeans(n_clusters=k, random_state=SEED).set_params(n_init=30).fit(scaled)
         models[k] = model
         silhouette.append({"k": k, "silhouette": silhouette_score(scaled, model.labels_)})
     k = max(silhouette, key=lambda row: row["silhouette"])["k"]
@@ -373,9 +387,11 @@ def charts(data, dep, nat, joined, profiles, pred):
     causes=[c for c in TABLE_COLS["A10"] if c.startswith("causa_")]
     labels=["Falta de dinero","Tiene que trabajar","Sin establecimiento","Padres o pareja","Quehaceres del hogar","No quiere asistir","Terminó estudios","Otra causa","No declarada"]
     values=pd.Series({label:nat[col]/nat["inasistentes_4_29"]*100 for label,col in zip(labels,causes)}).sort_values()
-    ax.barh(values.index,values.values,color=[orange if i=="No declarada" else teal for i in values.index])
-    for i,v in enumerate(values):ax.text(v+.2,i,f"{v:.1f}%",va="center",fontsize=9)
-    ax.set(xlabel="Porcentaje entre quienes no asisten, de 4 a 29 años",xlim=(0,float(values.max())+5))
+    cause_labels = values.index.astype(str).tolist()
+    cause_values = values.to_numpy(dtype=float)
+    ax.barh(cause_labels,cause_values,color=[orange if label=="No declarada" else teal for label in cause_labels])
+    for i,v in enumerate(cause_values):ax.text(float(v)+.2,i,f"{v:.1f}%",va="center",fontsize=9)
+    ax.set(xlabel="Porcentaje entre quienes no asisten, de 4 a 29 años",xlim=(0,float(cause_values.max())+5))
     ax.tick_params(axis="y",length=0)
     finish(fig,"03_causas")
     fig,ax=plt.subplots(figsize=(7.2,3.3))
