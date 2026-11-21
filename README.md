@@ -76,19 +76,23 @@ python src/predecir.py \
 
 Esto genera estimaciones del patrón transversal de 2018. Aplicar el modelo a sus datos de entrenamiento produce valores ajustados, no una evaluación independiente. La evaluación válida y separada está en `results/predicciones_prueba.csv`. El archivo `estimaciones_cruzadas_340.csv` constituye un producto exploratorio adicional con hiperparámetros ya seleccionados y no sustituye esa prueba final.
 
-## Publicar el código según el enunciado
+## Cómo utilizar el repositorio
 
-El contenido de esta carpeta está preparado para copiarlo a un repositorio de GitHub o GitLab. Debe crearse un repositorio accesible al docente, publicarse el contenido y copiarse la URL real en el informe. No se ha creado ni se declara un repositorio remoto.
+Este repositorio contiene el código y los datos necesarios para reproducir el análisis de la brecha educativa en Guatemala.
+
+**Descarga con Git:**
 
 ```bash
-git init
-git add .
-git commit -m "Fase 2: análisis de brecha educativa en Guatemala"
-git branch -M main
+git clone URL_DEL_REPOSITORIO proyecto-brecha-educativa
+cd proyecto-brecha-educativa
 ```
 
-Luego se puede asociar la URL del repositorio creado por el grupo y realizar el push siguiendo las instrucciones del proveedor.
+Se debe reemplazar `URL_DEL_REPOSITORIO` por la dirección HTTPS o SSH del repositorio publicado.
 
-## Uso de IA
+**Descarga sin Git:** desde la página del repositorio en GitHub o GitLab, seleccionar la opción para descargar el código como archivo ZIP, descomprimirlo y abrir la carpeta del proyecto.
 
-ChatGPT apoyó el desarrollo del código, su ejecución, la selección de fuentes, el análisis y la redacción. Las observaciones provienen del INE y las métricas del procesamiento ejecutado. El grupo debe revisar los resultados y asumir la responsabilidad de su entrega y defensa.
+**Uso:** con Python 3.12, seguir los pasos de [Reproducir el análisis](#reproducir-el-análisis) para instalar las dependencias y generar los resultados. Para consultar las tablas y gráficas, abrir el notebook indicado en esa sección. Para generar estimaciones a partir del modelo guardado, consultar [Aplicar el modelo conservado](#aplicar-el-modelo-conservado).
+
+## Uso de inteligencia artificial
+
+Se utilizó ChatGPT como apoyo en la construcción y revisión de scripts de Python para preparar datos, calcular indicadores y evaluar modelos, así como en la organización de fuentes, visualizaciones y documentación. Los datos proceden del INE y las métricas se obtienen del procesamiento reproducible incluido en el repositorio. La verificación, interpretación y presentación de los resultados corresponden al equipo.
