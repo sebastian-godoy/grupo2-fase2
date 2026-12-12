@@ -1,4 +1,4 @@
-# Grupo 02 - Fase 2: brecha educativa en Guatemala
+# Grupo 02 - Fase 3: brecha educativa en Guatemala
 
 Este proyecto integra datos oficiales del INE, calcula indicadores educativos municipales, explora relaciones territoriales y evalúa un modelo de regresión. Los resultados corresponden al **Censo 2018**. La pobreza departamental de **ENCOVI 2023** se utiliza únicamente en una comparación exploratoria.
 
